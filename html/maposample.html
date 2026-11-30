@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마포구청 분야별 정보</title>
+
+    <!-- Font Awesome 아이콘 -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Malgun Gothic", Arial, sans-serif;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 상단 정부 안내 */
+        .notice {
+            background: #eef2f5;
+            padding: 7px 11%;
+            font-size: 13px;
+        }
+
+        /* 상단 작은 메뉴 */
+        .top-menu {
+            max-width: 1280px;
+            height: 36px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .top-menu a {
+            margin-right: 15px;
+        }
+
+        .top-menu a:hover {
+            color: #0075cb;
+        }
+
+        .top-menu .active {
+            color: #0075cb;
+            font-weight: bold;
+        }
+
+        /* 로고 영역 */
+        .logo-area {
+            max-width: 1280px;
+            height: 58px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #00a8e9;
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .slogan {
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.2;
+            color: black;
+        }
+
+        .slogan span {
+            color: #00a8e9;
+        }
+
+        /* 파란색 메인 메뉴 */
+        .main-nav {
+            background: #096dc2;
+            height: 52px;
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            height: 100%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .nav-inner > a {
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .nav-inner > a:hover {
+            color: #ccecff;
+        }
+
+        /* 검색창 */
+        .search-box {
+            background: white;
+            border-radius: 30px;
+            width: 330px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 0;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        /* 분야별 정보 전체 */
+        .content {
+            display: flex;
+            min-height: 530px;
+            background: #f7f7f7;
+        }
+
+        /* 왼쪽 파란 영역 */
+        .sidebar {
+            width: max(280px, calc((100vw - 910px) / 2));
+            flex-shrink: 0;
+            background: linear-gradient(
+                160deg, #0875cb, #07346b
+            );
+            border-radius: 0 0 50px 0;
+            padding: 55px 35px;
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar h2 {
+            font-size: 26px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar i {
+            font-size: 65px;
+            font-weight: 300;
+        }
+
+        /* 오른쪽 아이콘 영역 */
+        .menu-content {
+            flex: 1;
+            padding: 43px 45px;
+            min-width: 0;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 155px);
+            column-gap: 55px;
+            row-gap: 38px;
+        }
+
+        /* 아이콘 카드 */
+        .icon-card {
+            width: 155px;
+            height: 116px;
+            background: white;
+            box-shadow: 8px 15px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .icon-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 8px 18px 30px rgba(0,0,0,0.15);
+        }
+
+        .icon-card i {
+            font-size: 42px;
+            color: #35363c;
+        }
+
+        .icon-card:nth-child(odd) i {
+            color: #087bcf;
+        }
+
+        .icon-card p {
+            font-size: 15px;
+            line-height: 1.2;
+        }
+
+        /* AI 안내 */
+        .ai-guide {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -100px;
+            margin-right: 35px;
+        }
+
+        .ai-character {
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .ai-character .robot {
+            font-size: 60px;
+            color: #0787d4;
+        }
+
+        .ai-character p {
+            border: 1px solid #ff4190;
+            border-radius: 25px;
+            padding: 10px;
+            background: white;
+        }
+
+        .ai-character strong {
+            color: #ff1680;
+        }
+
+        /* 화면이 작아질 때 */
+        @media (max-width: 1200px) {
+            .icon-grid {
+                grid-template-columns: repeat(3, 155px);
+                gap: 25px;
+            }
+
+            .ai-guide {
+                margin-top: 20px;
+            }
+
+            .top-menu, .logo-area, .nav-inner {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .top-menu {
+                height: auto;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .main-nav {
+                height: auto;
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 30px;
+                border-radius: 0;
+            }
+
+            .menu-content {
+                padding: 25px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .icon-card {
+                width: 100%;
+            }
+
+            .ai-guide {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 정부 안내 -->
+    <div class="notice">
+        🇰🇷 이 누리집은 대한민국 공식 전자정부 누리집입니다.
+    </div>
+
+    <!-- 상단 메뉴 -->
+    <div class="top-menu">
+        <div>
+            <a href="#" class="active">마포구청</a>
+            <a href="#">보건소</a>
+            <a href="#">평생학습포털</a>
+            <a href="#">동주민센터</a>
+            <a href="#">문화관광</a>
+            <a href="#">마포청년정보</a>
+            <a href="#">교육의 달</a>
+            <a href="#">마포구의회</a>
+        </div>
+
+        <div>
+            <a href="#"><i class="fa-regular fa-comment"></i> 구정소식 문자알림</a>
+            <a href="#"><i class="fa-solid fa-lock"></i> 로그인</a>
+            <a href="#"><i class="fa-regular fa-user"></i> 마이페이지</a>
+            <a href="#"><i class="fa-solid fa-globe"></i> 언어선택</a>
+        </div>
+    </div>
+
+    <!-- 로고 -->
+    <div class="logo-area">
+        <div class="logo">MAPO</div>
+        <div class="slogan">
+            다시 뛰는 <span>마포!</span><br>
+            함께하는 미래
+        </div>
+    </div>
+
+    <!-- 메인 메뉴 -->
+    <nav class="main-nav">
+        <div class="nav-inner">
+            <a href="#">전자민원창구</a>
+            <a href="#">소통과 참여</a>
+            <a href="#">열린행정</a>
+            <a href="#">마포구 소개</a>
+            <a href="#">분야별 정보</a>
+
+            <form class="search-box"
+                  action="https://www.google.com/search"
+                  method="get">
+                <input type="search" name="q" aria-label="검색어" placeholder="">
+                <button type="submit" aria-label="검색">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- 분야별 정보 -->
+    <main class="content">
+
+        <!-- 왼쪽 영역 -->
+        <aside class="sidebar">
+            <h2>분야별 정보</h2>
+            <i class="fa-regular fa-folder-open"></i>
+        </aside>
+
+        <!-- 오른쪽 영역 -->
+        <section class="menu-content">
+
+            <div class="icon-grid">
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-wheelchair-move"></i>
+                    <p>사회복지</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-bell"></i>
+                    <p>안전마포</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                    <p>일자리/경제</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <p>교육/생활체육</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-car-side"></i>
+                    <p>교통/주차</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-tree"></i>
+                    <p>환경/재활용</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-regular fa-building"></i>
+                    <p>건축/부동산</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-dog"></i>
+                    <p>동물복지</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <p>건강정보</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-children"></i>
+                    <p>아동친화도시</p>
+                </a>
+
+                <a href="#" class="icon-card">
+                    <i class="fa-solid fa-house"></i>
+                    <p>베이비시터하우스<br>어린이집</p>
+                </a>
+
+            </div>
+
+            <!-- AI 안내 -->
+            <div class="ai-guide">
+                <div class="ai-character">
+                    <div class="robot">🤖</div>
+                    <p>
+                        안녕하세요.<br>
+                        <strong>AI 마포 ON</strong> 입니다.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

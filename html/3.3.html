@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root{
+            --font-size: 20px;
+            --text-color: #000000;
+            --bg-color: #ffffff;
+        }
+
+        *{box-sizing: border-box;}
+
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: var(--font-size);
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+
+        h1,h2,h3,p{
+            margin-top: 0;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button{
+            cursor: pointer;
+            border: none;
+            color: white;
+            background: rgb(93, 93, 219);
+        }
+        button:hover{
+            opacity: 0.7;
+        }
+
+        .header{
+            background: #941253;
+            padding: 20px 20px;
+        }
+        .header > h2{color: white;}
+
+        .header, main, footer{
+            padding: 20px;
+        }
+
+        .menu{
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cards{
+            display: flex;
+            gap: 20px;
+        }
+
+        .card{
+            min-height: 200px;
+            border: 1px solid rgb(110, 43, 43);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0px 2px 5px #db0707;
+        }
+        .card:hover{
+            background-color: gray;
+            color: white;
+        }
+
+        .footer{
+            background: #4400ff;
+            color: white;
+            text-align: center;
+        }
+        .footer > div{
+            margin: 0 auto;
+        }
+        .footer p{
+            margin-bottom: 0;
+        }
+
+        html, body{
+            min-height: 100%;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main{
+            flex: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h2>행복한 학교</h2>
+        <h3>꿈과 희망을 키우는 학교</h3>
+    </header>
+
+    <main class="main">
+        <nav class="menu">
+            <a href="#">학교소개</a>
+            <a href="#">공지사항</a>
+            <a href="#">교육활동</a>
+            <a href="#">학생마당</a>
+        </nav>
+
+        <h1>학교 소식</h1>
+        <p>우리 학교의 다양한 소식을 확인하세요</p>
+
+        <section class="cards">
+            <article class="card">
+                <h3>공지사항</h3>
+                <h2>2026학년도 학교 행사 안내</h2>
+                <button>자세히 보기</button>
+            </article>
+                
+            <article class="card">
+                <h3>교육활동</h3>
+                <h2>학생들의 다양한 체험활동을 소개합니다.</h2>
+                <button>자세히 보기</button>
+            </article>
+
+            <article class="card">
+                <h3>학생마당</h3>
+                <h2>학생들의 작품과 활동을 확인하세요.</h2>
+                <button>자세히 보기</button>
+            </article>
+        </section>
+
+        <div>
+            <h2>학교 검색</h2>
+            <input type="text" placeholder="검색어를 입력하세요.">
+            <button>검색</button>
+        </div>
+        
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p>행복한 학교</p><br><br>
+            <p>주소: 경기도 행복시 학교로 100</p><br><br>
+            <p>Copyrigth2026. ALL Rigth Reserved</p>
+        </div>
+    </footer>
+
+</body>
+</html>

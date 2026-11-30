@@ -1,0 +1,15 @@
+{
+    "title":"자바 프로그래밍 기초", 
+    "author":["피기주노", "큐티주노"],
+    "price":20000,
+    "print":function(){
+        console.log(title);
+    },
+    "addbook":{
+        "title":"자바 프로그래밍 기초", 
+        "author":["피기주노", "큐티주노"],
+        "price":3000,
+    }
+    
+
+}

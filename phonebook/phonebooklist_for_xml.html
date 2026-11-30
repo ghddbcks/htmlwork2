@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/fast-xml-parser@5.12.1/lib/fxp.min.js"></script>    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+        .phonebook {
+            width: 390px;
+            max-width: 100%;
+            min-height: 700px;
+            margin: 20px auto;
+            background-color: #e1e1e1;
+        }
+        .top {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 80px;
+            background-color: #303168;
+            color: white;
+        }
+        .top h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .add {
+            position: absolute;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background-color: #3065df;
+            color: #303168;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        .searchbox {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            margin: 18px 6px 10px 24px;
+            padding: 10px;
+            gap: 12px;
+        }
+        .searchbox input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 18px;
+        }
+        .searchbox i {
+            font-size: 18px;
+        }
+        .main {
+            display: flex;
+            padding-left: 24px;
+            padding-right: 8px;
+            padding-bottom: 40px;
+        }
+        .list {
+            flex: 1;
+            min-width: 0;
+        }
+        .group {
+            background-color: #d2cccc;
+            font-size: 22px;
+            padding: 5px;
+        }
+        .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 3px;
+            min-height: 60px;
+            cursor: pointer;
+        }
+        .wrap:hover {
+            background-color: #f5f5f5;
+        }
+        .pic {
+            width: auto;
+        }
+        .pic > img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            padding-left: 12px;
+            font-size: 14px;
+        }
+        .content > span {
+            margin-bottom: 5px;
+        }
+        .arrow {
+            width: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+        .alphabet {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 20px;
+            font-size: 14px;
+        }
+        .alphabet span {
+            cursor: pointer;
+            line-height: 19px;
+        }
+        .alphabet span:hover {
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="phonebook">
+
+        <div class="top">
+            <h1>Contacts</h1>
+            <button class="add">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+
+    <div class="searchbox">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search", id="search", placeholder="이름 또는 전화번호 검색">
+    </div>
+
+    <div class="main">
+
+            <div class="list"></div>
+
+            <div class="alphabet">
+                <span>A</span>
+                <span>B</span>
+                <span>C</span>
+                <span>D</span>
+                <span>E</span>
+                <span>F</span>
+                <span>G</span>
+                <span>H</span>
+                <span>I</span>
+                <span>J</span>
+                <span>K</span>
+                <span>L</span>
+                <span>M</span>
+                <span>N</span>
+                <span>O</span>
+                <span>P</span>
+                <span>Q</span>
+                <span>R</span>
+                <span>S</span>
+                <span>T</span>
+                <span>U</span>
+                <span>V</span>
+                <span>W</span>
+                <span>X</span>
+                <span>Y</span>
+                <span>Z</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        //데이터를 준비(json-xmlhttprequest 객체 활용)
+        xhttp = new XMLHttpRequest();
+        xhttp.open("get", "/phonebook/phonebook.xml");
+        xhttp.send();
+        xhttp.onload=function(){
+            data=xhttp.responseText; //수신데이터(json)
+            console.log(data);        
+
+        //xml 파싱
+        const xml =new DOMParser();//xml을 분석하기 위한 객체
+        const doc =xml.parseFromString(data,"text/xml");//xml 도큐먼트 
+        console.log("xml분석",doc.getElementsByTagName("name"));
+        console.log("xml분석",doc.getElementsByTagName("name")[0].innerHTML);
+        console.log("xml분석",doc.getElementsByTagName("name")[0].textContent);
+        // let names = doc.getElementsByTagName("name");
+        // let tels = doc.getElementsByTagName("tel");
+        //위의 내용처럼 처리하면 변수를 2개 사용해야하므로 객체형태로 한번에 변환처리
+        //fast-xml-parser 라이브러리 확인
+        // const {XMLParser} = require("fast-xml-parser");
+        const xmlParser = new fxp.XMLParser();
+        let obj=xmlParser.parse(data); //xml ->json object 변경
+        console.log("xml->json",obj);
+        obj = obj["phonebooks"]["phonebook"];
+            if (!Array.isArray(obj)) {
+                obj = [obj];
+            }
+
+            obj.sort((a, b) =>
+                String(a.name).localeCompare(String(b.name))
+            );
+
+            const list = document.querySelector(".list");
+
+            const img = "https://image.fmkorea.com/files/attach/new3/20230530/494354581/3259041673/5821070666/84baeb82204d797d64d2cae5846d444a.png";
+
+            function showPhonebook(obj) {
+
+                list.innerHTML = "";
+
+                let group = "";
+
+                for (let i = 0; i < obj.length; i++) {
+
+                    const name = obj[i]["name"];
+                    const tel = obj[i]["tel"];
+
+                    const first = String(name).charAt(0).toUpperCase();
+
+                    if (group !== first) {
+                        group = first;
+
+                        list.innerHTML += `
+                            <div class="group" id="group-${group}">
+                                ${group}
+                            </div>
+                        `;
+                    }
+
+                    const pb = `
+                        <div class="wrap">
+
+                            <div class="pic">
+                                <img src="${img}" alt="사진">
+                            </div>
+
+                            <div class="content">
+                                <span>${name}</span>
+                                <span>${tel}</span>
+                            </div>
+
+                            <div class="arrow">
+                                <span>&gt;</span>
+                            </div>
+
+                        </div>
+                    `;
+
+                    list.insertAdjacentHTML("beforeend", pb);
+
+                    list.lastElementChild.onclick = function() {
+                        location.href =
+                            "phonebook_proc.html?img=" + encodeURIComponent(img)
+                            + "&name=" + encodeURIComponent(name)
+                            + "&tel=" + encodeURIComponent(tel);
+                    };
+
+                    console.log(name, tel);
+                }
+
+                if (obj.length === 0) {
+                    list.innerHTML = "검색 결과가 없습니다.";
+                }
+            }
+
+            showPhonebook(obj);
+
+            const search = document.querySelector("#search");
+
+            search.addEventListener("input", function() {
+
+                const keyword = search.value.toLowerCase();
+
+                const result = obj.filter(function(item) {
+
+                    return String(item.name).toLowerCase().includes(keyword)
+                        || String(item.tel).includes(keyword);
+
+                });
+
+                showPhonebook(result);
+            });
+
+            document.querySelectorAll(".alphabet span").forEach(function(item) {
+
+                item.addEventListener("click", function() {
+
+                    const target = document.getElementById(
+                        "group-" + item.textContent
+                    );
+
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

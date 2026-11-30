@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body{
+            width: 50%;
+            margin: 0 auto;
+        }
+        #wrap{
+            border-radius: 10px;
+            width: 100%;
+            padding-top: 10px;
+            padding-left: 10px;
+        }
+        .createbox{
+            list-style: none;
+            padding: 0;
+        }
+        .createbox>li:nth-child(2)>input{
+            width: 98%;
+            height: 25px;
+        }
+        .createbox>li:nth-child(4)>input{
+            width: 98%;
+            height: 25px;
+        }
+        .createbox>li:nth-child(6)>input{
+            width: 98%;
+            height: 25px;
+        }
+        .createbox>li:nth-child(8)>input{
+            width: 98%;
+            height: 25px;
+        }
+        .createbox>li:nth-child(10)>input{
+            width: 98%;
+            height: 25px;
+        }
+        .createbox>li:nth-child(12)>input{
+            width: 45.5%;
+            height: 25px;
+        }
+        .createbox input[type="submit"]{
+            width: 50%;
+            height: 30px;
+            background-color: rgb(80, 80, 218);
+            color: white;
+        }
+    </style>
+
+    <form action="member_proc.html" method="post">
+    <fieldset>
+    <div class="wrap">
+        <h3>회원가입</h3>
+        <p>회원이 되어 다양한 혜택을 경험해보세요.</p>
+        <p>
+            <ul class="createbox">
+                <li>아이디</li>
+                <li><input type="id" name="id" id="id" placeholder="아이디 입력(6~20자)"><input type="submit" value="중복확인"></li>
+                <li>비밀번호</li>
+                <li><input type="password" name="password" id="password" placeholder="비밀번호 입력(문자, 숫자, 특수문자 포함 8~20자)"></li>
+                <li>비밀번호</li>
+                <li><input type="repassword" name="repassword" id="repassword" placeholder="비밀번호 재입력"></li>
+                <li>이름</li>
+                <li><input type="name" name="name" id="name" placeholder="이름을 입력해주세요"></li>
+                <li>전화번호</li>
+                <li><input type="phone" name="phone" id="phone" placeholder="휴대폰 번호 입력('-'제외 11자리 입력)"></li>
+                <li>이메일 주소</li>
+                <li><input type="email" name="email" id="email" placeholder="이메일 주소"> @ <input type="tag" name="tag" id="tag" placeholder="naver.com"></li>
+                <li>생년월일</li>
+                <li>
+                    <select>
+                        <option value="년도" selected>년도</option>
+                        <option value="00년도">00년도</option>
+                        <option value="01년도">01년도</option>
+                        <option value="02년도">02년도</option>
+                        <option value="03년도">03년도</option>
+                        <option value="04년도">04년도</option>
+                        <option value="05년도">05년도</option>
+                        <option value="06년도">06년도</option>
+                        <option value="07년도">07년도</option>
+                        <option value="08년도">08년도</option>
+                        <option value="09년도">09년도</option>
+                        <option value="10년도">10년도</option>
+                    </select>
+
+                    <select>
+                        <option value="월" selected>월</option>
+                        <option value="1월">1월</option>
+                        <option value="2월">2월</option>
+                        <option value="3월">3월</option>
+                        <option value="4월">4월</option>
+                        <option value="5월">5월</option>
+                        <option value="6월">6월</option>
+                        <option value="7월">7월</option>
+                        <option value="8월">8월</option>
+                        <option value="9월">9월</option>
+                        <option value="10월">10월</option>
+                        <option value="11월">11월</option>
+                        <option value="12월">12월</option>
+                    </select>
+
+                    <select>
+                        <option value="일" selected>일</option>
+                        <option value="1일">1일</option>
+                        <option value="2일">2일</option>
+                        <option value="3일">3일</option>
+                        <option value="4일">4일</option>
+                        <option value="5일">5일</option>
+                        <option value="6일">6일</option>
+                        <option value="7일">7일</option>
+                        <option value="8일">8일</option>
+                        <option value="9일">9일</option>
+                        <option value="10일">10일</option>
+                        <option value="11일">11일</option>
+                        <option value="12일">12일</option>
+                        <option value="13일">13일</option>
+                        <option value="14일">14일</option>
+                        <option value="15일">15일</option>
+                        <option value="16일">16일</option>
+                        <option value="17일">17일</option>
+                        <option value="18일">18일</option>
+                        <option value="19일">19일</option>
+                        <option value="20일">20일</option>
+                        <option value="21일">21일</option>
+                        <option value="22일">22일</option>
+                        <option value="23일">23일</option>
+                        <option value="24일">24일</option>
+                        <option value="25일">25일</option>
+                        <option value="26일">26일</option>
+                        <option value="27일">27일</option>
+                        <option value="28일">28일</option>
+                        <option value="29일">29일</option>
+                        <option value="30일">30일</option>
+                        <option value="31일">31일</option>
+                    </select>
+                    
+                </li>
+                <li><input type="submit" value="가입하기"> <input type="submit" value="가입취소"></li>
+            </ul>
+        </p>
+    </div>
+    </fieldset>
+    </form>
+</body>
+</html>
